@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-image: url('../img/background.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #f4f4f4;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(5px);
+    z-index: 1;
+}
+
+/* Tarjeta principal con bordes pulidos y sombras suaves antialiasing */
+.qzm_m42x_wrapper.security_panel {
+    position: relative;
+    z-index: 10;
+    background: #ffffff;
+    padding: 45px 50px 30px 50px;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
+    width: 460px;
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.trn_j83p_logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+img.vtx_icon {
+    width: 235px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Ãrea central */
+.dash_processing_box {
+    text-align: center;
+    width: 100%;
+    margin: 25px 0;
+}
+
+.dash_loader_wrapper {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.dash_gif_file {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.dash_vld_title {
+    font-size: 20px;
+    color: #1a1a1a;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.4px;
+}
+
+.dash_vld_subtitle {
+    font-size: 13px;
+    color: #5c5c5c;
+    line-height: 1.6;
+    padding: 0 8px;
+}
+
+/* Contenedor de progreso avanzado */
+.dash_progress_container {
+    width: 100%;
+}
+
+.dash_bar_background {
+    width: 100%;
+    height: 6px;
+    background-color: #f0f0f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+/* Barra con degradado fluido continuo */
+.dash_bar_fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #005691 0%, #007ccb 50%, #005691 100%);
+    background-size: 200% auto;
+    border-radius: 20px;
+    transition: width 1s linear;
+    animation: shineEffect 2s linear infinite;
+}
+
+@keyframes shineEffect {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.dash_status_meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.dash_status_label {
+    font-size: 12px;
+    color: #666666;
+}
+
+.dash_status_label strong {
+    color: #ba214a;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+}
+
+/* AnimaciÃ³n de transiciÃ³n de texto */
+.fade_text {
+    opacity: 1;
+    transition: opacity 0.25s ease-in-out;
+}
+
+.text_hidden {
+    opacity: 0;
+}
+
+.dash_time_text {
+    font-size: 12.5px;
+    color: #222222;
+    font-weight: 700;
+}
+
+/* Divisores estÃ©ticos */
+.dash_divider {
+    width: 100%;
+    height: 1px;
+    background-color: #f5f5f5;
+    margin: 20px 0 12px 0;
+}
+
+.dash_security_notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.dash_lock_icon {
+    width: 13px;
+    height: 13px;
+    fill: #0067b1;
+}
+
+.dash_security_notice p {
+    font-size: 11px;
+    color: #8c8c8c;
+    font-weight: 500;
+}
+
+/* =======================================================
+   RESPONSIVO EXCLUSIVO MÃ“VIL (Color plano corporativo)
+   ======================================================= */
+@media (max-width: 768px) {
+    body {
+        background-image: none !important;
+        background-color: #EDEDED !important;
+    }
+    
+    body::before {
+        display: none;
+    }
+
+    .qzm_m42x_wrapper.security_panel {
+        width: 92%;     
+        max-width: 410px;
+        padding: 40px 30px 25px 30px;
+        min-height: 450px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border-radius: 4px;
+    }
+    
+    img.vtx_icon { 
+        width: 205px; 
+    }
+}
+/* Estilos heredados para el Loader de transiciÃ³n final */
+#loader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.85); /* Fondo claro semi-transparente */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.loader-bar {
+    width: 6px;
+    height: 24px;
+    margin: 0 2px;
+    background: #707070;
+    border-radius: 2px;
+    animation: loaderAnim 1s infinite ease-in-out;
+}
+
+.loader-bar:nth-child(1) { animation-delay: 0s; }
+.loader-bar:nth-child(2) { animation-delay: 0.1s; }
+.loader-bar:nth-child(3) { animation-delay: 0.2s; }
+.loader-bar:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes loaderAnim {
+    0%, 40%, 100% { transform: scaleY(0.4); }
+    20% { transform: scaleY(1); }
+}
